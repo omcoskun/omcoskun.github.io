@@ -1,0 +1,17 @@
+{
+  "name": "omcoskun.github.io",
+  "private": true,
+  "description": "omcoskun.github.io ana sayfası",
+  "type": "module",
+  "scripts": {
+    "build": "esbuild src/globe.js --bundle --minify --format=esm --target=es2020 --legal-comments=none --banner:js=\"/*! three.js | MIT License | Copyright (c) 2010-2026 three.js authors | https://github.com/mrdoob/three.js */\" --outfile=js/globe.js",
+    "dots": "node tools/gen-dots.mjs"
+  },
+  "devDependencies": {
+    "d3-geo": "^3.1.1",
+    "esbuild": "^0.25.12",
+    "three": "0.187.0",
+    "topojson-client": "^3.1.0",
+    "world-atlas": "^2.0.2"
+  }
+}
