@@ -4,28 +4,36 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ömer Mert Coşkun</title>
-<meta name="description" content="Ömer Mert Coşkun'un projeleri: harita, askerî sembol ve koordinat araçları.">
+<meta name="description" content="Ömer Mert Coşkun'un projeleri: harita, eski Ankara haritaları, askerî sembol ve koordinat araçları.">
+<meta property="og:title" content="Ömer Mert Coşkun">
+<meta property="og:description" content="Harita, eski Ankara haritaları, askerî sembol ve koordinat araçları.">
+<meta property="og:url" content="https://omcoskun.github.io/">
+<meta property="og:type" content="website">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <style>
   :root {
-    --bg: #f7f7f5;
+    --bg: #f6f6f3;
     --surface: #ffffff;
     --text: #1c1c1a;
-    --muted: #6b6b66;
-    --border: #e4e4df;
+    --muted: #66665f;
+    --faint: #8c8c85;
+    --border: #e3e3dd;
     --accent: #2f6f5e;
-    --accent-soft: #e6f0ec;
+    --accent-soft: #e5efeb;
+    --shadow: 0 1px 2px rgba(20, 20, 15, .04), 0 4px 14px rgba(20, 20, 15, .05);
   }
   @media (prefers-color-scheme: dark) {
     :root {
-      --bg: #141513;
-      --surface: #1c1d1b;
+      --bg: #131412;
+      --surface: #1b1c1a;
       --text: #ececea;
-      --muted: #9a9a94;
-      --border: #2c2d2a;
+      --muted: #a3a39c;
+      --faint: #7d7d77;
+      --border: #2b2c29;
       --accent: #7cc2ac;
-      --accent-soft: #1f2d28;
+      --accent-soft: #1e2c27;
+      --shadow: none;
     }
   }
 
@@ -38,49 +46,98 @@
     font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
   }
   main {
-    max-width: 680px;
+    max-width: 760px;
     margin: 0 auto;
     padding: 72px 20px 48px;
   }
+  a { color: inherit; }
 
+  /* Başlık */
   header h1 {
     margin: 0;
-    font-size: 1.75rem;
-    font-weight: 650;
-    letter-spacing: -0.01em;
+    font-size: 1.9rem;
+    font-weight: 680;
+    letter-spacing: -0.015em;
+    line-height: 1.2;
   }
   header p {
-    margin: 6px 0 0;
+    margin: 8px 0 0;
     color: var(--muted);
+    font-size: 1.05rem;
   }
+  .links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 18px 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 6px 12px;
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    background: var(--surface);
+    font-size: 0.9rem;
+    text-decoration: none;
+    transition: border-color .15s, color .15s;
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); }
+  .links svg { width: 16px; height: 16px; fill: currentColor; }
 
   h2 {
-    margin: 48px 0 12px;
-    font-size: 0.8rem;
+    margin: 52px 0 14px;
+    font-size: 0.78rem;
     font-weight: 600;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.07em;
     text-transform: uppercase;
-    color: var(--muted);
+    color: var(--faint);
   }
 
-  ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
 
+  /* Kart */
   .card {
     position: relative;
+    display: grid;
+    grid-template-columns: 232px 1fr;
     background: var(--surface);
     border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
-    transition: border-color .15s, transform .15s;
+    border-radius: 14px;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+    transition: border-color .15s, transform .15s, box-shadow .15s;
   }
-  .card:hover { border-color: var(--accent); }
+  .card.no-image { grid-template-columns: 1fr; }
+  .card:hover { border-color: var(--accent); transform: translateY(-1px); }
   .card:focus-within { border-color: var(--accent); }
 
-  .card h3 { margin: 0; font-size: 1.05rem; font-weight: 600; }
-  .card h3 a {
-    color: inherit;
-    text-decoration: none;
+  .card .thumb {
+    margin: 0;
+    border-right: 1px solid var(--border);
+    background: var(--accent-soft);
   }
+  .card .thumb img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 150px;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  .card .body { padding: 18px 20px 16px; min-width: 0; }
+
+  .card h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    font-weight: 620;
+    line-height: 1.3;
+  }
+  .card h3 a { text-decoration: none; }
   /* Kartın tamamı ana bağlantıya tıklanabilir olsun */
   .card h3 a::after {
     content: "";
@@ -91,23 +148,30 @@
   .card h3 a:focus-visible { outline: none; }
   .card:has(h3 a:focus-visible) { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-  .path {
+  .card h3 .go {
     display: inline-block;
-    margin-left: 8px;
-    font: 0.8rem/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    margin-left: 6px;
     color: var(--accent);
-    background: var(--accent-soft);
-    padding: 3px 7px;
-    border-radius: 6px;
-    vertical-align: 2px;
+    opacity: 0;
+    transform: translateX(-3px);
+    transition: opacity .15s, transform .15s;
+  }
+  .card:hover h3 .go, .card:focus-within h3 .go { opacity: 1; transform: none; }
+
+  .url {
+    display: block;
+    margin-top: 3px;
+    font: 0.8rem/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    color: var(--accent);
+    overflow-wrap: anywhere;
   }
 
-  .card p { margin: 6px 0 0; color: var(--muted); font-size: 0.95rem; }
+  .card p { margin: 8px 0 0; color: var(--muted); font-size: 0.95rem; }
 
   .meta {
-    margin-top: 10px;
+    margin-top: 12px;
     font-size: 0.85rem;
-    color: var(--muted);
+    color: var(--faint);
   }
   .meta a {
     position: relative; /* kartın üstünde kalsın */
@@ -116,21 +180,35 @@
     text-decoration: underline;
     text-decoration-color: var(--border);
     text-underline-offset: 3px;
+    white-space: nowrap;
   }
   .meta a:hover { color: var(--accent); text-decoration-color: currentColor; }
+  .meta .sep { margin: 0 6px; }
 
   footer {
-    margin-top: 56px;
+    margin-top: 60px;
     padding-top: 20px;
     border-top: 1px solid var(--border);
     font-size: 0.85rem;
-    color: var(--muted);
+    color: var(--faint);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px;
   }
-  footer a { color: inherit; }
+  footer a { color: var(--muted); text-underline-offset: 3px; }
+  footer a:hover { color: var(--accent); }
 
-  @media (max-width: 480px) {
+  @media (max-width: 600px) {
     main { padding: 48px 16px 40px; }
-    .path { display: block; width: fit-content; margin: 6px 0 0; }
+    header h1 { font-size: 1.6rem; }
+    .card { grid-template-columns: 1fr; }
+    .card .thumb { border-right: 0; border-bottom: 1px solid var(--border); }
+    .card .thumb img { aspect-ratio: 16 / 10; height: auto; min-height: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .card, .card h3 .go { transition: none; }
+    .card:hover { transform: none; }
   }
 </style>
 </head>
@@ -138,38 +216,57 @@
 <main>
   <header>
     <h1>Ömer Mert Coşkun</h1>
-    <p>Harita, askerî sembol ve koordinat üzerine yaptığım projeler.</p>
+    <p>Harita, eski Ankara haritaları, askerî sembol ve koordinat üzerine projeler.</p>
+    <ul class="links">
+      <li><a href="https://github.com/omcoskun"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>github.com/omcoskun</a></li>
+    </ul>
   </header>
 
   <h2>Uygulamalar</h2>
-  <ul>
+  <ul class="list">
     <li class="card">
-      <h3><a href="/map/">Map</a><span class="path">/map</span></h3>
-      <p>Ayrıntılı harita, askerî semboller, yer arama ve veri katmanları; ölçüm ve WGS 84, MGRS, UTM, GARS, GEOREF koordinat araçları.</p>
-      <div class="meta"><a href="https://github.com/omcoskun/map">Kaynak kodu</a></div>
+      <figure class="thumb"><img src="img/map.webp" width="720" height="450" alt="Map uygulaması: dünya küresi üzerinde harita, sol yanda ölçüm ve koordinat araçları"></figure>
+      <div class="body">
+        <h3><a href="/map/">Map<span class="go" aria-hidden="true">→</span></a></h3>
+        <span class="url">omcoskun.github.io/map</span>
+        <p>Ayrıntılı harita, askerî semboller ve yer arama; ölçüm ile WGS 84, MGRS, UTM, GARS ve GEOREF koordinat araçları.</p>
+        <div class="meta"><a href="https://github.com/omcoskun/map">Kaynak kodu</a></div>
+      </div>
     </li>
     <li class="card">
-      <h3><a href="/haritaANKARA/">Harita Ankara</a><span class="path">/haritaANKARA</span></h3>
-      <p>Ankara'nın eski harita ve planları, bugünkü haritanın üzerinde.</p>
-      <div class="meta"><a href="https://github.com/omcoskun/haritaANKARA">Kaynak kodu</a> · <a href="https://github.com/saricicekibrahim/haritaANKARA">saricicekibrahim/haritaANKARA</a> projesinden çatallandı</div>
+      <figure class="thumb"><img src="img/haritaankara.webp" width="720" height="450" alt="Harita Ankara: 1924 tarihli Ankara haritası, altta yıl cetveli" loading="lazy"></figure>
+      <div class="body">
+        <h3><a href="https://saricicekibrahim.github.io/haritaankara/">Harita Ankara<span class="go" aria-hidden="true">↗</span></a></h3>
+        <span class="url">saricicekibrahim.github.io/haritaankara</span>
+        <p>Ankara'nın 1924'ten bugüne eski harita, plan ve hava fotoğrafları, bugünkü haritanın üzerinde; iki dönemi yan yana karşılaştırma.</p>
+        <div class="meta">saricicekibrahim'in projesi, katkıda bulunuyorum<span class="sep">·</span><a href="https://github.com/saricicekibrahim/haritaankara">Kaynak kodu</a><span class="sep">·</span><a href="/haritaANKARA/">Önizleme sürümleri</a></div>
+      </div>
     </li>
     <li class="card">
-      <h3><a href="/milsymbol/">Military Symbol Studio</a><span class="path">/milsymbol</span></h3>
-      <p>Askerî sembolleri gezin, standart seçin, değiştiricileri ayarlayın; SVG ya da PNG olarak dışa aktarın.</p>
-      <div class="meta"><a href="https://github.com/omcoskun/milsymbol">Kaynak kodu</a> · <a href="https://github.com/spatialillusions/milsymbol">milsymbol</a> üzerine kurulu</div>
+      <figure class="thumb"><img src="img/milsymbol.webp" width="720" height="450" alt="Military Symbol Editor: piyade sembolü ve değiştirici seçenekleri" loading="lazy"></figure>
+      <div class="body">
+        <h3><a href="/milsymbol/">Military Symbol Editor<span class="go" aria-hidden="true">→</span></a></h3>
+        <span class="url">omcoskun.github.io/milsymbol</span>
+        <p>Askerî sembolleri arayın, standart seçin (APP-6A dahil), değiştiricileri ayarlayın; SVG ya da PNG olarak indirin.</p>
+        <div class="meta"><a href="https://github.com/omcoskun/milsymbol">Kaynak kodu</a><span class="sep">·</span><a href="https://github.com/spatialillusions/milsymbol">milsymbol</a> üzerine kurulu</div>
+      </div>
     </li>
   </ul>
 
   <h2>Kütüphaneler</h2>
-  <ul>
-    <li class="card">
-      <h3><a href="https://github.com/omcoskun/convert-tools">convert-tools</a></h3>
-      <p>JavaScript ve React için hassas birim ve koordinat dönüşüm araçları.</p>
+  <ul class="list">
+    <li class="card no-image">
+      <div class="body">
+        <h3><a href="https://github.com/omcoskun/convert-tools">convert-tools<span class="go" aria-hidden="true">↗</span></a></h3>
+        <span class="url">github.com/omcoskun/convert-tools</span>
+        <p>JavaScript ve React için hassas birim ve koordinat dönüşüm araçları. Map'teki koordinat araçları bunun üzerine kurulu.</p>
+      </div>
     </li>
   </ul>
 
   <footer>
-    <a href="https://github.com/omcoskun">github.com/omcoskun</a>
+    <span>Ömer Mert Coşkun</span>
+    <a href="https://github.com/omcoskun/omcoskun.github.io">Bu sayfanın kaynağı</a>
   </footer>
 </main>
 </body>
